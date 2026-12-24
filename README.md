@@ -1,102 +1,193 @@
-# Algoritma 1
+<h1 align="center"><a name="baslangic"></a>Algoritma 1</h1>
 
-Bu depoda Algoritma 1 dersinde Python ile yazdığım [10 ödev](#ödevler) ve final projem var. Üçüncü ödevde tek bir voleybol maçının sonucundan lig puanlarını hesapladım. Altıncı ödevde aynı spora dönüp bu kez bütün sezonu set set takip ettim. Finalde ise iki kişinin aynı terminalde oynayabildiği bir taş oyunu yazdım.
+<p align="center">Python ile yazdığım 10 ders ödevi ve iki kişilik bir terminal oyunu.</p>
 
-Her dosya tek başına çalışır. Python 3 dışında bir şey kurmanız gerekmez. Proje klasöründe terminali açıp denemek istediğiniz dosyayı çalıştırın.
+<p align="center">
+  <a href="#oyun">Final oyunu</a> &nbsp;·&nbsp;
+  <a href="#hesaplar">01–05 &nbsp; Hesaplamalar</a> &nbsp;·&nbsp;
+  <a href="#voleybol">06–07 &nbsp; Voleybol</a> &nbsp;·&nbsp;
+  <a href="#bilyeler">08 &nbsp; Bilyeler</a> &nbsp;·&nbsp;
+  <a href="#okculuk">09–10 &nbsp; Okçuluk</a>
+</p>
+
+<a name="oyun"></a>
+## Final projesi · Taş sıkıştırma oyunu
+
+İki kişi aynı terminalde sırayla oynar. Taşlar yatay veya dikey ilerler, başka bir taşın üzerinden atlayamaz. Rakibin taşını iki taşınızın arasına sıkıştırarak alırsınız. Köşede ise iki komşu kareyi tutmanız yeterli. Rakibin tek taşı kaldığında kazanırsınız.
+
+### Üç hamlede ilk taşı almak
+
+İlk oyuncu için **X** 🔵, ikinci oyuncu için **O** 🟠 seçin. Tahta boyutunu `4` girin. Hamleyi yazarken başlangıç ve hedef kareleri arasında bir boşluk bırakın.
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="5">1. hamle &nbsp; · &nbsp; X</th>
+      <th colspan="5">2. hamle &nbsp; · &nbsp; O</th>
+      <th colspan="5">3. hamle &nbsp; · &nbsp; X</th>
+    </tr>
+    <tr>
+      <th></th><th>A</th><th>B</th><th>C</th><th>D</th>
+      <th></th><th>A</th><th>B</th><th>C</th><th>D</th>
+      <th></th><th>A</th><th>B</th><th>C</th><th>D</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr align="center">
+      <th>1</th><td>🟠</td><td>🟠</td><td>🟠</td><td>🟠</td>
+      <th>1</th><td>🟠</td><td></td><td>🟠</td><td>🟠</td>
+      <th>1</th><td>🟠</td><td></td><td>🟠</td><td>🟠</td>
+    </tr>
+    <tr align="center">
+      <th>2</th><td></td><td></td><td></td><td></td>
+      <th>2</th><td></td><td></td><td></td><td></td>
+      <th>2</th><td></td><td></td><td></td><td></td>
+    </tr>
+    <tr align="center">
+      <th>3</th><td>🔵</td><td></td><td></td><td></td>
+      <th>3</th><td>🔵</td><td>🟠</td><td></td><td></td>
+      <th>3</th><td>🔵</td><td></td><td>🔵</td><td></td>
+    </tr>
+    <tr align="center">
+      <th>4</th><td></td><td>🔵</td><td>🔵</td><td>🔵</td>
+      <th>4</th><td></td><td>🔵</td><td>🔵</td><td>🔵</td>
+      <th>4</th><td></td><td>🔵</td><td></td><td>🔵</td>
+    </tr>
+    <tr align="center">
+      <td colspan="5"><code>4A 3A</code></td>
+      <td colspan="5"><code>1B 3B</code></td>
+      <td colspan="5"><code>4C 3C</code></td>
+    </tr>
+  </tbody>
+</table>
+
+**Üçüncü hamlede** X, `4C` karesinden `3C` karesine ilerler. `3B` üzerindeki O iki mavi taş arasında kalır ve tahtadan çıkar.
+
+[Oyunun kaynak kodu](Final_Project.py) &nbsp;·&nbsp; 2 oyuncu &nbsp;·&nbsp; 4×4 ile 8×8 arasında tahta boyutu
+
+### Çalıştırma
+
+Her dosya tek başına çalışır. Python 3 yeterli. Proje klasöründe aşağıdaki komutu çalıştırın. Ödevleri denemek için komutta ilgili dosyanın adını kullanın.
 
 ```bash
 python3 Final_Project.py
 ```
 
-## [Final projesi · Taş sıkıştırma oyunu](Final_Project.py)
+<a name="hesaplar"></a>
+## 01–05 · Not, puan ve ücret hesapları
 
-İki oyuncu birer simge seçer. Tahta boyutu 4×4 ile 8×8 arasında değişir. İlk oyuncu alt sıradan, ikinci oyuncu üst sıradan başlar. Amaç rakibin taş sayısını bire düşürmek.
+### [01 · Dönem sonu notu ve fiyat değişimi](Project_1.py)
 
-Taşlar yatay veya dikey ilerler ve başka bir taşın üzerinden atlayamaz. Rakibin taşını kendi iki taşınızın arasına sıkıştırırsanız o taşı alırsınız. Köşedeki bir taşı almak için köşeye komşu iki kareyi tutmanız yeterli.
+Laboratuvar, ara sınav ve final notları farklı ağırlıklarla ortalamaya katılır. Aşağıdaki örnekte öğrenci tam **70** puanla geçer.
 
-### Üç hamlede ilk taşı almak
+| | Laboratuvar | Ara sınav | Final | Toplam |
+| :--- | ---: | ---: | ---: | ---: |
+| Ağırlık | %20 | %30 | %50 | %100 |
+| Not | 80 | 60 | 72 | |
+| Ortalamaya katkı | 16 | 18 | 36 | **70** |
 
-Oyuncular için sırasıyla `X` ve `O`, tahta boyutu için `4` girin. Hamle yazarken önce satır numarasını, ardından büyük harfle sütunu yazın. Başlangıç ve hedef kareleri arasında bir boşluk bırakın.
+Dosyanın ikinci bölümünde bir ürünün iki aylık fiyatı karşılaştırılır. Fiyat 100 TL’den 120 TL’ye çıkarsa program hem 20 TL’lik farkı hem de %20’lik artışı gösterir.
 
-1. **X** → `4A 3A`
-2. **O** → `1B 3B`
-3. **X** → `4C 3C`
+### [02 · Yerel kredi ve AKTS ile not ortalaması](Project_2.py)
 
-```text
-   Son hamleden önce          Son hamleden sonra
-    A   B   C   D              A   B   C   D
-  -----------------          -----------------
-1 | O |   | O | O |        1 | O |   | O | O |
-  -----------------          -----------------
-2 |   |   |   |   |        2 |   |   |   |   |
-  -----------------          -----------------
-3 | X | O |   |   |        3 | X |   | X |   |
-  -----------------          -----------------
-4 |   | X | X | X |        4 |   | X |   | X |
-  -----------------          -----------------
-```
-
-Son hamlede `3B` karesindeki **O**, `3A` ve `3C` arasına sıkışır. Oyun bu taşı tahtadan kaldırır ve sıra **O** oyuncusuna geçer.
-
-## Ödevler
-
-### [1 · Dönem sonu notu ve fiyat değişimi](Project_1.py)
-
-Dosyada art arda çalışan iki hesap var. İlkinde laboratuvar notunun %20’si, ara sınavın %30’u ve finalin %50’si alınır. Geçme sınırı 70’tir. İkincisinde bir ürünün iki aylık fiyatı karşılaştırılır ve aradaki fark hem tutar hem yüzde olarak gösterilir.
-
-### [2 · Yerel kredi ve AKTS ile not ortalaması](Project_2.py)
-
-Aynı iki dersin notları, kullanılan kredi sistemine göre farklı ortalamalar verebilir. Program yerel krediyi hesaplarken teorik ders saatine uygulama saatinin yarısını ekler.
+Aynı iki dersin notlarıyla iki farklı ortalama hesaplanır. Yerel kredi, haftalık teorik ders saatine uygulama saatinin yarısı eklenerek bulunur.
 
 | Ders | Not | Yerel kredi | AKTS |
-| --- | ---: | ---: | ---: |
+| :--- | ---: | ---: | ---: |
 | 1. ders | 80 | 3 | 6 |
 | 2. ders | 60 | 3 | 4 |
+| **Ağırlıklı ortalama** | | **70** | **72** |
 
-Bu örnekte yerel krediler eşit olduğu için ortalama **70** çıkar. AKTS hesabında ilk dersin ağırlığı daha fazla olduğu için ortalama **72** olur.
+İlk dersin AKTS’si daha yüksek olduğu için 80’in ortalamadaki payı artar.
 
-### [3 · Voleybolda maç puanları](Project_3.py)
+### [03 · Voleybolda maç puanları](Project_3.py)
 
-İki takımın kazandığı set sayılarına göre lig puanlarını dağıtır. Maç 3–0 veya 3–1 biterse kazanan 3 puan alır, kaybeden puan alamaz. Maç 3–2 biterse puanlar 2 ve 1 olarak paylaşılır.
+İki takımın kazandığı set sayılarını lig puanına çevirir. Maçı beşinci sete taşıyan takım, maçı kaybetse bile bir puan alır.
 
-### [4 · Oyuncunun maç başına maliyeti ve serbest kalma bedeli](Project_4.py)
+| Maç sonucu | Kazanan | Kaybeden |
+| :---: | :---: | :---: |
+| **3–0** veya **3–1** | 3 puan | 0 puan |
+| **3–2** | 2 puan | 1 puan |
 
-14 takımlı ligde her takım normal sezonda 26 maç oynar. İlk sekize giren takımların play-off maçları da hesaba katılır. Örneğin yılda 300.000 TL kazanan 24 yaşındaki bir oyuncunun takımı 4 play-off maçı oynarsa maç başına maliyeti 10.000 TL, yaşına göre serbest kalma bedeli 150.000 TL olur.
+### [04 · Oyuncunun maç başına maliyeti ve serbest kalma bedeli](Project_4.py)
 
-### [5 · Satış temsilcilerinin net maaşları](Project_5.py)
+14 takımlı ligde her takım normal sezonda 26 maç oynar. İlk sekize giren takımların play-off maçları da hesaba katılır. Serbest kalma bedeli ise oyuncunun yaşına bağlıdır.
 
-Her temsilcinin brüt maaşına ödevdeki üç vergi oranından biri uygulanır. `0` girildiğinde program maaş gruplarındaki kişi sayılarını, ortalama net maaşı ve toplam vergiyi gösterir.
+> **24 yaş · 300.000 TL yıllık ücret · 4 play-off maçı**<br>
+> Toplam 30 maç için maç başına maliyet **10.000 TL**, serbest kalma bedeli **150.000 TL** olur.
 
-Özet raporu denemek için sırasıyla `10000`, `20000`, `30000` ve `0` girin. Programın yüksek maaş grubundaki oranı hesaplayabilmesi için en az bir maaşın 25.000 TL veya üzerinde olması gerekir.
+### [05 · Satış temsilcilerinin net maaşları](Project_5.py)
 
-### [6 · Voleybolda sezon istatistikleri](Project_6.py)
+Brüt maaşa ödevde tanımlanan üç vergi oranından biri uygulanır. Aşağıdaki maaşları sırayla girip `0` ile bitirdiğinizde program ortalama net maaşı ve toplam vergiyi hesaplar.
 
-Her maç için rakibin adı ve set skorları girilir. Takımlardan biri üç set kazandığında program o maçın sayı toplamlarını ve set başına ortalamalarını gösterir. Sezon özetinde kaç maçın beş sete uzadığı, takımın kaç maçı set vermeden kazandığı ve en büyük sayı farkının hangi rakibe karşı oluştuğu yer alır.
+| Brüt maaş | Vergi oranı | Kesinti | Net maaş |
+| ---: | ---: | ---: | ---: |
+| 10.000 TL | %15 | 1.500 TL | 8.500 TL |
+| 20.000 TL | %20 | 4.000 TL | 16.000 TL |
+| 30.000 TL | %25 | 7.500 TL | 22.500 TL |
 
-### [7 · Voleybolda maç özeti](Project_7.py)
+<details>
+<summary>Özet raporda neden en az bir yüksek maaş gerekiyor?</summary>
 
-Bu dosyanın içeriği 6. ödevle birebir aynı. Tek maçlık bir deneme için setleri `25–21`, `25–23` ve `25–18` olarak girin. Program 3–0 biten maçta takımın 75, rakibin 62 sayı aldığını ve aradaki farkın 13 olduğunu gösterir. Her iki dosyada da sezon sonu yüzdelerini hesaplamak için en az bir galibiyet gerekir.
+Program, brüt maaşı 50.000 TL’yi aşanların yüksek maaş grubu içindeki oranını hesaplar. En az 25.000 TL kazanan kimse yoksa bu işlemde payda sıfır olur.
 
-### [8 · Bilye kutularında ağırlık kontrolü](Project_8.py)
+</details>
 
-Her kutuda en az 10 bilye bulunur. Program ilk üç ölçümde tekrarlanan ağırlığı referans alır. Tek bir bilye farklıysa ne kadar ağır veya hafif olduğunu hesaplar. İlk üç ölçüm birbirinden farklıysa ya da ikinci bir sapma bulunursa kalan bilyeleri sormadan kutuyu iadeye ayırır.
+<a name="voleybol"></a>
+## 06–07 · Voleybol
 
-Özet rapor için hem ağır hem de hafif bilye örneği gerekir. İki kutuda da ilk dokuz bilyenin ağırlığını 100 mg girin. Son bilye ilk kutuda 105 mg, ikinci kutuda 95 mg olsun. Program birinin %5 daha ağır, diğerinin %5 daha hafif olduğunu gösterir.
+### [06 · Sezon istatistikleri](Project_6.py)
 
-### [9 · Okçulukta eşit puanlı sporcuların sıralaması](Project_9.py)
+Üçüncü ödevde maçın set sonucunu doğrudan giriyorduk. Burada her setin skorunu giriyoruz. Bir takım üç set kazandığında maç biter. Sezon sonunda kaç maçın beş sete uzadığını, kaçını set vermeden kazandığımızı ve en büyük sayı farkının hangi rakibe karşı oluştuğunu görebiliriz.
+
+### [07 · Tek maçlık örnek](Project_7.py)
+
+Bu dosyanın içeriği 6. ödevle birebir aynı. Bir maçlık sezon girip rakip olarak Kuzey’i seçtiğimizde aşağıdaki skorlarla **3–0** kazanıyoruz.
+
+| Takım | 1. set | 2. set | 3. set | Toplam sayı | Set |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Biz | **25** | **25** | **25** | **75** | **3** |
+| Kuzey | 21 | 23 | 18 | 62 | 0 |
+
+Sayı farkı **13**. Sezon sonundaki galibiyet yüzdelerinin hesaplanabilmesi için her iki dosyada da en az bir galibiyet gerekir.
+
+<a name="bilyeler"></a>
+## [08 · Bilye kutularında ağırlık kontrolü](Project_8.py)
+
+Her kutuda en az 10 bilye bulunur. İlk üç ölçümde tekrarlanan ağırlık referans alınır. Üçü de farklıysa veya sonradan ikinci bir sapma bulunursa program kalan bilyeleri sormadan kutuyu iadeye ayırır.
+
+| İlk 9 bilyenin her biri | Son bilye | Sonuç |
+| ---: | ---: | :--- |
+| 100 mg | 95 mg | ↓ %5 daha hafif |
+| 100 mg | 100 mg | Tümü eşit |
+| 100 mg | 105 mg | ↑ %5 daha ağır |
+
+Özet rapor ağır ve hafif bilyelerin ortalamalarını ayrı ayrı hesaplar. Raporu görmek için ilk ve son satırdaki kutuları aynı çalıştırmada girin.
+
+<a name="okculuk"></a>
+## 09–10 · Okçuluk
+
+### [09 · Eşit puanlı sporcuların sıralaması](Project_9.py)
 
 En az sekiz sporcunun katıldığı yarışmada her atış için `0` veya `5` ile `10` arasında bir puan girilir. Atış 10 puanlık bölgeye geldiyse program okun merkezdeki X bölgesine isabet edip etmediğini de sorar.
 
-Aşağıdaki örnekte üç sporcu da 18 puan topladı. Ada ve Can birer kez 10 vurdukları için Ece’nin önünde. Ada’yı birinci sıraya taşıyan ise X isabeti.
-
 | Sıra | Sporcu | İki atış | Toplam | 10 sayısı | X sayısı |
-| ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Ada | 10 (X), 8 | 18 | 1 | 1 |
+| :---: | :--- | :--- | ---: | ---: | ---: |
+| **1** | **Ada** | 10 (X), 8 | 18 | 1 | **1** |
 | 2 | Can | 10, 8 | 18 | 1 | 0 |
 | 3 | Ece | 9, 9 | 18 | 0 | 0 |
 
-### [10 · Okçulukta puan dağılımı ve rüzgâr](Project_10.py)
+İlk üç sporcu da 18 puan topladı. Ada ve Can birer kez 10 vurdukları için Ece’nin önünde. Ada’yı birinci sıraya taşıyan ise X isabeti.
 
-En az 10 okçunun puanları tur tur girilir. Program her okçunun hangi puandan kaç kez aldığını ve toplam puanını tabloya döker. Ok hedefi ıskaladığında o sırada esen rüzgârın adını da sorar.
+### [10 · Puan dağılımı ve rüzgâr](Project_10.py)
 
-Rüzgâr tablosundaki yüzdeler yalnızca ıskaları kapsar. Örneğin 10 atıştan 3’ü ıska geçerse ve bunların 2’sinde lodos esiyorsa tabloda lodosun payı **%66,67** görünür.
+En az 10 okçunun puanları tur tur girilir. Program her okçunun hangi puandan kaç kez aldığını ve toplam puanını gösterir. Ok hedefi ıskaladığında o sırada esen rüzgârın adını da sorar.
+
+**10 atıştan 3’ü ıska** &nbsp;·&nbsp; Rüzgâr tablosundaki yüzdeler yalnızca bu üç atışı kapsar.
+
+```text
+Lodos    ████████████░░░░░░   2 / 3   %66,67
+Poyraz   ██████░░░░░░░░░░░░   1 / 3   %33,33
+```
+
+[Başa dön ↑](#baslangic)
